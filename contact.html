@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    .contact-hero {
+      min-height: 40vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 5% 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 60%, rgba(232,197,71,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .contact-body {
+      padding: 4rem 5%;
+      background: var(--surface);
+    }
+
+    .contact-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* INFO SIDE */
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+    .contact-info-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem;
+      background: var(--surface2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    .contact-item:hover {
+      border-color: rgba(232,197,71,0.25);
+      transform: translateX(4px);
+    }
+
+    .contact-item-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-item-text h4 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item-text p {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* FORM SIDE */
+    .contact-form-wrap {
+      background: var(--surface2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: calc(var(--radius) * 1.5);
+      padding: 2.5rem;
+    }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--bg);
+      border: 1.5px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all var(--transition);
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,197,71,0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.2);
+    }
+
+    .form-group select option {
+      background: var(--surface2);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      border-radius: 50px;
+      background: var(--accent);
+      color: #000;
+      font-family: var(--font-body);
+      transition: all var(--transition);
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,197,71,0.3);
+    }
+
+    /* SUCCESS MSG */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .success-msg .check { font-size: 3rem; margin-bottom: 1rem; }
+    .success-msg h3 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--text-muted); }
+
+    /* SOCIALS */
+    .socials { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+
+    .social-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">JS</div>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <span class="section-label animate-up">Get In Touch</span>
+    <h1 class="hero-title animate-up delay-1">Let's <span class="accent">Connect</span></h1>
+    <p class="hero-sub animate-up delay-2" style="max-width:480px;">
+      Have a project in mind or just want to say hello? Fill in the form and I'll get back to you soon.
+    </p>
+  </section>
+
+  <!-- CONTACT BODY -->
+  <section class="contact-body">
+    <div class="contact-grid">
+
+      <!-- LEFT: Info -->
+      <div class="contact-info animate-up">
+        <div>
+          <h2 class="contact-info-title">Say <em style="font-style:normal;color:var(--accent)">Hello</em> 👋</h2>
+          <p>I'm always open to new opportunities, collaborations, or just a friendly chat about web development.</p>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text">
+            <h4>Email</h4>
+            <p>contact@example.com</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <h4>Location</h4>
+            <p>Kigali, Rwanda</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">🏫</div>
+          <div class="contact-item-text">
+            <h4>School</h4>
+            <p>ESJIT — Saint Joseph le Travailleur</p>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.8rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;">Follow Me</p>
+          <div class="socials">
+            <a href="#" class="social-btn">🐙</a>
+            <a href="#" class="social-btn">💼</a>
+            <a href="#" class="social-btn">🐦</a>
+            <a href="#" class="social-btn">📸</a>
+          </div>
+        </div>
+
+        <a href="index.html" class="btn-outline" style="text-align:center;">← Back to Home</a>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="contact-form-wrap animate-up delay-1">
+        <h3 class="form-title">Send a Message</h3>
+
+        <div id="form-content">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Jean" id="fname"/>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" id="lname"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="jean@example.com" id="email"/>
+          </div>
+
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="subject">
+              <option value="">Select a topic...</option>
+              <option>Web Development Project</option>
+              <option>Collaboration</option>
+              <option>Job Opportunity</option>
+              <option>Just Saying Hello</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Write your message here..." id="message"></textarea>
+          </div>
+
+          <button class="form-submit" onclick="sendMessage()">Send Message ✉️</button>
+        </div>
+
+        <div class="success-msg" id="success-msg">
+          <div class="check">✅</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. I'll get back to you as soon as possible.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 Jean Smith &mdash; ESJIT</p>
+  </footer>
+
+  <script>
+    function sendMessage() {
+      const fname = document.getElementById('fname').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      if (!fname || !email || !message) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
